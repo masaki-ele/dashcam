@@ -1,0 +1,30 @@
+■ファイルの転送方法
+・ローカルからQNAPへファイルを送り込む
+・rsync [オプション] <転送元> <転送先（リモート）>
+# -v: 詳細表示, -z: 圧縮転送, --progress: 進捗表示
+rsync -avzn --progress --remove-source-files 2025-11-12_10-00-00.mov 2025-11-12_10-00-10.mov masaki@192.168.121.146:/home/masaki/backup/
+rsync -avz --progress
+ssh masaki@192.168.121.146 "df -h"
+
+・QNAPからローカルのファイルを取り込む
+rsync -avzn --progress --remove-source-files 2025-11-12_10-00-00.mov 2025-11-12_10-00-10.mov masaki@192.168.245.188:/home/masaki/movies/
+ssh masaki@192.168.245.188 "df -h"
+
+
+
+
+# ホスト名に直接指定
+rsync [オプション] rsync://<ユーザー>@<ホスト>:<ポート番号>/<モジュール名> <転送先>
+rsync -avzn --progress --remove-source-files 2025-11-12_10-00-00.mov 2025-11-12_10-00-10.mov rsync://admin5@192.168.121.11:873/vm/backup/
+
+# または --port オプション
+rsync [オプション] --port=<ポート番号> rsync://<ユーザー>@<ホスト>/<モジュール名> <転送先>
+rsync -avzn --progress --remove-source-files --port=873 2025-11-12_10-00-00.mov 2025-11-12_10-00-10.mov rsync://admin5@192.168.121.11/vm/backup/
+
+
+・HBS3を使用
+    ・ローカルからQNAPへファイルを転送
+        ・HBS3にてrsyncの受け入れ設定をすれば可能
+    ・QNAPからローカルのファイルをコピー
+        ・HBS3にて同期を行ってコピーはできるが、ローカルの削除ができない
+        ・ローカル削除は別システムが必要だがQNAPの状況がわからないので危険そう
